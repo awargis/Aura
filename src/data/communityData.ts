@@ -1,0 +1,263 @@
+import { CommunityPost } from '../types';
+
+export const initialCommunityPosts: CommunityPost[] = [
+  {
+    id: 'post-1',
+    title: 'How do you fix gradient vanishing when training custom PyTorch transformer positional embeddings from scratch?',
+    content: 'I am training a custom multi-modal transformer architecture for climate sensor time-series. After 15 epochs, the gradients in the lower attention layers drop to zero. Has anyone encountered this in PyTorch 2.x? I have tried LayerNorm and scaled initialization, but tensor norms still decay exponentially.',
+    category: 'Ask for Help',
+    section: 'Trending Questions',
+    authorName: 'Aarav Patel',
+    authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'IIT Bombay • CS & ML',
+    authorStudentsHelped: 42,
+    authorHelpfulAnswers: 28,
+    authorBadge: 'Deep Learning Contributor',
+    createdAt: '2 hours ago',
+    tags: ['PyTorch', 'Transformers', 'Gradient Norm', 'Deep Learning'],
+    helpfulAnswersCount: 4,
+    viewsCount: 380,
+    isSaved: false,
+    isFollowing: true,
+    codeSnippet: `class PositionalEncoding(nn.Module):\n    def __init__(self, d_model, max_len=5000):\n        super().__init__()\n        pe = torch.zeros(max_len, d_model)\n        # Gradient decaying issue in custom residual connection here`,
+    answers: [
+      {
+        id: 'ans-1-1',
+        authorName: 'Dr. Marcus Vance',
+        authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'Stanford AI Lab • Postdoc',
+        authorStudentsHelped: 184,
+        authorBadge: 'AURA Verified Scholar',
+        content: 'Use Pre-LN (LayerNorm placed before Multi-Head Attention rather than after). In deep transformers (>12 layers), Post-LN causes unscaled residual gradient decay during backward pass. Also ensure torch.cuda.amp.autocast() is enabled with GradScaler.',
+        createdAt: '1 hour ago',
+        helpfulCount: 31,
+        isMarkedHelpful: true,
+        codeSnippet: `# Correct Pre-LN Residual Connection\nx = x + self.attn(self.norm1(x))\nx = x + self.mlp(self.norm2(x))`
+      },
+      {
+        id: 'ans-1-2',
+        authorName: 'Sofia Chen',
+        authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'ETH Zürich • Quantum Physics',
+        authorStudentsHelped: 29,
+        authorBadge: 'Peer Mentor',
+        content: 'Check your learning rate warmup schedule. Linear warmup for the first 2,000 steps prevents gradient explosion/vanishing before AdamW optimizer state estimators stabilize.',
+        createdAt: '45 mins ago',
+        helpfulCount: 12,
+        isMarkedHelpful: false
+      }
+    ]
+  },
+  {
+    id: 'post-2',
+    title: 'Free Study Guide: Visual intuition & breakdown for Multivariable Vector Calculus & Jacobian Matrices',
+    content: 'After helping 15 classmates prepare for midterms, I compiled an interactive visual guide explaining double integrals, curl, divergence, and Jacobian transformations using intuitive geometric graphs instead of raw formulas. Free for all AURA students!',
+    category: 'Share Knowledge',
+    section: 'Students Helping Students',
+    authorName: 'Kovacs Zoltan',
+    authorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'TU Munich • Applied Math',
+    authorStudentsHelped: 89,
+    authorHelpfulAnswers: 64,
+    authorBadge: 'Master Tutor',
+    createdAt: '5 hours ago',
+    tags: ['Calculus', 'Linear Algebra', 'Math Study Guide', 'Open Education'],
+    helpfulAnswersCount: 8,
+    viewsCount: 1240,
+    isSaved: true,
+    isFollowing: false,
+    answers: [
+      {
+        id: 'ans-2-1',
+        authorName: 'Amara Okafor',
+        authorAvatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'University of Cape Town • Engineering',
+        authorStudentsHelped: 14,
+        authorBadge: 'Student Builder',
+        content: 'This simplified matrix transformation intuitively explained everything my professor rushed through. Thanks Kovacs!',
+        createdAt: '3 hours ago',
+        helpfulCount: 19,
+        isMarkedHelpful: true
+      }
+    ]
+  },
+  {
+    id: 'post-3',
+    title: 'Looking for 2 Rust & WebGPU co-builders for Quantum Circuit Visualizer (AURA Co-Lab #304)',
+    content: 'We are building an open-source browser-based 16-qubit circuit simulator rendered in WebGPU and Rust Wasm. We already have 2 core builders (circuit engine & state vector math) and need 1 UI engineer (React + Tailwind) and 1 Qiskit import specialist.',
+    category: 'Find Collaborators',
+    section: 'Collaboration Requests',
+    authorName: 'Elena Rostova',
+    authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'CERN Quantum Lab & MIT',
+    authorStudentsHelped: 156,
+    authorHelpfulAnswers: 92,
+    authorBadge: 'Co-Lab Squad Leader',
+    createdAt: 'Yesterday',
+    tags: ['Quantum', 'Rust', 'WebGPU', 'Co-Lab', 'Open Source'],
+    helpfulAnswersCount: 6,
+    viewsCount: 950,
+    isSaved: false,
+    isFollowing: true,
+    linkedProjectTitle: 'AURA Co-Lab #304: Quantum Circuit Simulator',
+    answers: [
+      {
+        id: 'ans-3-1',
+        authorName: 'Liam O\'Connor',
+        authorAvatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'Trinity College Dublin • CS',
+        authorStudentsHelped: 38,
+        authorBadge: 'WebGPU Developer',
+        content: 'I have 2 years of experience with Rust Wasm and React/TypeScript. I just submitted my join request in Co-Lab!',
+        createdAt: '18 hours ago',
+        helpfulCount: 15,
+        isMarkedHelpful: true
+      }
+    ]
+  },
+  {
+    id: 'post-4',
+    title: 'CERN Quantum Research Fellowship 2026 application breakdown & tips from a 2025 fellow - AMA!',
+    content: 'Having gone through the CERN undergraduate fellowship selection process last year, I wanted to demystify what the review committee evaluates. Spoiler: They care far more about verified GitHub proof-of-work and peer collaboration than GPA!',
+    category: 'Share Opportunity',
+    section: 'Opportunity Discussions',
+    authorName: 'David Kalu',
+    authorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'Imperial College London',
+    authorStudentsHelped: 112,
+    authorHelpfulAnswers: 75,
+    authorBadge: 'CERN Fellow',
+    createdAt: '2 days ago',
+    tags: ['CERN', 'Fellowship', 'Quantum', 'Career Advice', 'AMA'],
+    helpfulAnswersCount: 14,
+    viewsCount: 2100,
+    isSaved: true,
+    isFollowing: true,
+    linkedOpportunityTitle: 'CERN Quantum Research Fellowship 2026',
+    answers: [
+      {
+        id: 'ans-4-1',
+        authorName: 'Mei Lin',
+        authorAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'Tsinghua University • Physics',
+        authorStudentsHelped: 19,
+        authorBadge: 'Research Aspirant',
+        content: 'David, how specific should our proposed research topic be in the 2-page Statement of Purpose?',
+        createdAt: '1 day ago',
+        helpfulCount: 8,
+        isMarkedHelpful: false
+      },
+      {
+        id: 'ans-4-2',
+        authorName: 'David Kalu',
+        authorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'Imperial College London',
+        authorStudentsHelped: 112,
+        authorBadge: 'CERN Fellow',
+        content: 'Focus on 1 specific benchmark problem you want to solve (e.g. quantum error mitigation in NISQ devices) rather than general declarations like "I love quantum physics".',
+        createdAt: '1 day ago',
+        helpfulCount: 24,
+        isMarkedHelpful: true
+      }
+    ]
+  },
+  {
+    id: 'post-5',
+    title: 'We built our first open-source paper summarizer in Co-Lab and got accepted into the Student Workshop at ICML!',
+    content: 'Three months ago, my Co-Lab team met on AURA with zero publication experience. Through late-night debugging and peer review from Human Library mentor Dr. Vance, our paper on agentic paper graph retrieval was accepted! Here is what we learned.',
+    category: 'Share Success',
+    section: 'Success Stories',
+    authorName: 'Chloe Bennett',
+    authorAvatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'UC Berkeley • EECS',
+    authorStudentsHelped: 64,
+    authorHelpfulAnswers: 41,
+    authorBadge: 'ICML Author',
+    createdAt: '3 days ago',
+    tags: ['ICML', 'Success Story', 'Paper Acceptance', 'Co-Lab Victory', 'AI Research'],
+    helpfulAnswersCount: 11,
+    viewsCount: 3400,
+    isSaved: false,
+    isFollowing: false,
+    answers: [
+      {
+        id: 'ans-5-1',
+        authorName: 'Tariq Al-Mansoor',
+        authorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'KAUST • Data Science',
+        authorStudentsHelped: 22,
+        authorBadge: 'Student Researcher',
+        content: 'Huge congratulations Chloe & team! This is super inspiring for undergraduates trying to enter top conferences.',
+        createdAt: '2 days ago',
+        helpfulCount: 14,
+        isMarkedHelpful: true
+      }
+    ]
+  },
+  {
+    id: 'post-6',
+    title: 'Need peer review on my Stanford MS CS Statement of Purpose draft before Friday submission',
+    content: 'I am applying to the Stanford Artificial Intelligence specialization. I have written my 1,000-word draft focusing on multi-modal alignment and open-source contribution. Would any senior student or alumnus be willing to read and leave critique?',
+    category: 'Ask for Help',
+    section: 'Help Needed',
+    authorName: 'Lucas Silva',
+    authorAvatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'University of São Paulo • CS',
+    authorStudentsHelped: 18,
+    authorHelpfulAnswers: 12,
+    authorBadge: 'Graduate Applicant',
+    createdAt: '4 hours ago',
+    tags: ['Stanford', 'Statement of Purpose', 'Peer Review', 'Grad School'],
+    helpfulAnswersCount: 3,
+    viewsCount: 420,
+    isSaved: false,
+    isFollowing: false,
+    answers: [
+      {
+        id: 'ans-6-1',
+        authorName: 'Jessica Wu',
+        authorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'Stanford University • MS AI Student',
+        authorStudentsHelped: 76,
+        authorBadge: 'Stanford Alumni Mentor',
+        content: 'Send me a view link in AURA chat! Happy to review your research framing and highlight key technical details.',
+        createdAt: '2 hours ago',
+        helpfulCount: 18,
+        isMarkedHelpful: true
+      }
+    ]
+  },
+  {
+    id: 'post-7',
+    title: 'Architecture Discussion: How to benchmark zero-shot LLM agent tool routing without high OpenAI API costs?',
+    content: 'We are testing function-calling latency across open-source 8B models vs Gemini 1.5 Flash. What local benchmarking harnesses do you use to measure evaluation metrics deterministically?',
+    category: 'Discuss Research',
+    section: 'Project Discussions',
+    authorName: 'Rohan Sharma',
+    authorAvatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=200',
+    authorUniversity: 'National University of Singapore',
+    authorStudentsHelped: 31,
+    authorHelpfulAnswers: 19,
+    authorBadge: 'Agentic AI Researcher',
+    createdAt: '6 hours ago',
+    tags: ['LLMs', 'Benchmarking', 'Ollama', 'Function Calling', 'Evaluation'],
+    helpfulAnswersCount: 5,
+    viewsCount: 580,
+    isSaved: false,
+    isFollowing: true,
+    answers: [
+      {
+        id: 'ans-7-1',
+        authorName: 'Devon Vance',
+        authorAvatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&q=80&w=200',
+        authorUniversity: 'MIT • Computer Science',
+        authorStudentsHelped: 95,
+        authorBadge: 'Systems Architect',
+        content: 'Use vLLM locally with mock tool responses recorded via vcrpy. That isolates latency measurement to prompt execution without network roundtrip noise.',
+        createdAt: '4 hours ago',
+        helpfulCount: 22,
+        isMarkedHelpful: true
+      }
+    ]
+  }
+];

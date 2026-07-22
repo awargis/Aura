@@ -1,0 +1,6 @@
+{
+  "name": "AURA - Global Student Opportunity Ecosystem",
+  "description": "A unified platform empowering students with global opportunities, career roadmaps, human library mentorship, project collaboration, and AI guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

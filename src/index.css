@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Syne:wght@700;800;900&display=swap');
+
+@layer utilities {
+  .font-syne {
+    font-family: 'Syne', 'Space Grotesk', sans-serif;
+  }
+
+  .bg-aura-dark {
+    background-color: #0F0F0F;
+  }
+  
+  .bg-aura-card {
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .bg-aura-card-hover {
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bg-aura-card-hover:hover {
+    background: #1A1A1A;
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 40px -10px rgba(255, 255, 255, 0.15);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 40px -10px rgba(0, 255, 87, 0.15);
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #FFFFFF 0%, #E0E0E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-vibrant {
+    background: linear-gradient(135deg, #FFFFFF 0%, #00FF57 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Watermark & Background Accents */
+.aura-orb-1 {
+  position: absolute;
+  top: -80px;
+  left: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aura-orb-2 {
+  position: absolute;
+  top: 300px;
+  right: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 255, 87, 0.04) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aura-orb-3 {
+  position: absolute;
+  bottom: 100px;
+  left: 15%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
